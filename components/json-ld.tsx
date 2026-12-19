@@ -1,34 +1,30 @@
-import { getSiteContent } from "@/lib/siteContent";
+import { getSiteContentAsync } from "@/lib/siteContent";
+import { readData } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/site-url";
-import { readFileSync, existsSync } from "fs";
-import path from "path";
-
-function readJsonData<T>(section: string, fallback: T): T {
-  try {
-    const filePath = path.join(process.cwd(), "data", `${section}.json`);
-    if (!existsSync(filePath)) return fallback;
-    return JSON.parse(readFileSync(filePath, "utf-8"));
-  } catch {
-    return fallback;
-  }
-}
+import type { Project } from "@/data/projects";
 
 /**
  * Server component that renders JSON-LD structured data for SEO.
  * Includes: Person, FAQ, and Project schemas.
+ *
+ * Reads through the data store so admin edits reach the markup on the next
+ * revalidation, not only after the next deploy.
  */
-export function JsonLd() {
+export async function JsonLd() {
+  const [content, faqs, projects] = await Promise.all([
+    getSiteContentAsync(),
+    readData<{ question: string; answer: string }[]>("faq", []),
+    readData<Project[]>("projects", []),
+  ]);
+
   const siteUrl = SITE_URL;
-  const content = getSiteContent();
-  const faqs = readJsonData<any[]>("faq", []);
-  const projects = readJsonData<any[]>("projects", []);
 
   // Person / Organization schema
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: content.site.name,
-    jobTitle: "Product Designer & Frontend Engineer",
+    jobTitle: "Frontend Engineer & Product Designer",
     url: siteUrl,
     email: content.site.email,
     sameAs: [
@@ -37,16 +33,18 @@ export function JsonLd() {
       content.site.socials.twitter,
     ].filter(Boolean),
     knowsAbout: [
-      "Product Design",
-      "Interaction Design",
       "Frontend Engineering",
-      "Next.js",
+      "Product Design",
+      "UI Design",
+      "UX Design",
       "React",
+      "Next.js",
       "TypeScript",
+      "Tailwind CSS",
       "Design Systems",
-      "Information Architecture",
-      "Applied Cryptography",
-      "Media Forensics",
+      "Dashboard Design",
+      "SaaS Product Design",
+      "Responsive Web Development",
     ],
     description: content.site.description,
   };
@@ -57,7 +55,7 @@ export function JsonLd() {
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: faqs.map((faq: any) => ({
+          mainEntity: faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
             acceptedAnswer: {
@@ -70,13 +68,13 @@ export function JsonLd() {
 
   // Portfolio / CreativeWork schemas
   const projectSchemas = projects
-    .filter((p: any) => p.url)
-    .map((project: any) => ({
+    .filter((p) => Boolean(p?.id && p?.title))
+    .map((project) => ({
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.title,
       description: project.description,
-      url: project.url,
+      url: project.url || `${siteUrl}/work/${project.id}`,
       author: {
         "@type": "Person",
         name: content.site.name,
@@ -88,23 +86,27 @@ export function JsonLd() {
       keywords: (project.technologies || []).join(", "),
     }));
 
+  // Escape "<" so a string in the data can never close the script tag early.
+  const toJson = (value: unknown) =>
+    JSON.stringify(value).replace(/</g, "\\u003c");
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: toJson(personSchema) }}
       />
       {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: toJson(faqSchema) }}
         />
       )}
       {projectSchemas.map((schema, i) => (
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: toJson(schema) }}
         />
       ))}
     </>

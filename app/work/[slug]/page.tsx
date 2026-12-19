@@ -7,8 +7,11 @@ import { StatusChip } from "@/components/project-entry";
 import { CaseStudyToc } from "@/components/case-study-toc";
 import { CaseViewToggle } from "@/components/case-view-toggle";
 import { BackToTop } from "@/components/back-to-top";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { TiltFrame } from "@/components/tilt-media";
 import { Footer } from "@/components/footer";
 import { ctaHref, getSiteContentAsync } from "@/lib/siteContent";
+import { absoluteUrl } from "@/lib/site-url";
 import { projects, type Project } from "@/data/projects";
 import {
   getAdjacentProjectsAsync,
@@ -32,14 +35,37 @@ export async function generateMetadata({
 
   if (!project) return { title: "Project not found — David Ishaku" };
 
+  const content = await getSiteContentAsync();
+  const image =
+    content.images.projects[project.id] || project.image || "";
+  const description = project.tagline
+    ? `${project.tagline}. ${project.description}`
+    : project.description;
+
   return {
-    title: `${project.title} — David Ishaku`,
-    description: project.description,
+    title: `${project.title} — ${project.category} — David Ishaku`,
+    description,
     alternates: { canonical: `/work/${project.id}` },
     openGraph: {
       title: `${project.title} — ${project.category}`,
-      description: project.description,
+      description,
       type: "article",
+      ...(image
+        ? {
+            images: [
+              {
+                url: absoluteUrl(image),
+                alt: `${project.title} — ${project.category}`,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.category}`,
+      description,
+      ...(image ? { images: [absoluteUrl(image)] } : {}),
     },
   };
 }
@@ -67,9 +93,10 @@ export default async function CaseStudyPage({
   const visuals = getProjectVisuals(project, content.images.projects);
 
   const sections = [
-    { id: "summary", label: "Summary", body: project.summary },
-    { id: "challenge", label: "Challenge", body: project.challenge },
-    { id: "approach", label: "Approach", body: project.approach },
+    { id: "summary", label: "Overview", body: project.summary },
+    { id: "challenge", label: "The problem", body: project.challenge },
+    { id: "approach", label: "Design approach", body: project.approach },
+    { id: "implementation", label: "Implementation", body: project.implementation },
     { id: "outcome", label: "Outcome", body: project.result },
   ].filter((section) => Boolean(section.body));
 
@@ -109,6 +136,17 @@ export default async function CaseStudyPage({
                   <ArrowUpRight size={11} strokeWidth={1.8} />
                 </a>
               )}
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-panel px-1.5 py-1 text-[0.75rem] leading-none text-ink transition-colors hover:bg-panel-soft"
+                >
+                  Source
+                  <ArrowUpRight size={11} strokeWidth={1.8} />
+                </a>
+              )}
             </div>
 
             <p className="mt-4 text-meta text-ink-faint">{project.year}</p>
@@ -125,24 +163,41 @@ export default async function CaseStudyPage({
 
             {image && (
               <figure className="mt-6 px-4 md:px-0">
-                <div className="stage stage-natural" data-media-cursor="eye">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={image}
-                    alt={`${project.title} — ${project.category}`}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
+                <TiltFrame maxTilt={2}>
+                  <div className="stage stage-natural" data-media-cursor="eye">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={image}
+                      alt={`${project.title} — ${project.category}`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </TiltFrame>
               </figure>
             )}
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-meta text-ink-faint md:px-0">
               {project.status && <StatusChip status={project.status} />}
-              {project.role && <span>{project.role}</span>}
+              {project.role && (
+                <span>
+                  <span className="text-ink-faint">Contribution:</span>{" "}
+                  {project.role}
+                </span>
+              )}
               {project.category && <span>{project.category}</span>}
             </div>
 
             <div className="mt-12 space-y-12 px-4 md:px-0">
+              {sections.length === 0 && (
+                <p className="text-ink-muted">
+                  The written case study for this project is still in
+                  progress. In the meantime, you can{" "}
+                  <Link href="/#contact" className="link">
+                    ask me about it
+                  </Link>{" "}
+                  directly.
+                </p>
+              )}
               {sections.map((section) => (
                 <section
                   key={section.id}
@@ -200,6 +255,7 @@ export default async function CaseStudyPage({
         </main>
       </div>
 
+      <ScrollProgress />
       <BackToTop />
       <Footer site={content.site} />
     </>

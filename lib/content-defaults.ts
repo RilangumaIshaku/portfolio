@@ -24,12 +24,12 @@ export interface SiteCopy {
 
 export const DEFAULT_COPY: SiteCopy = {
   about: [
-    "I’m David, a product designer and frontend engineer based in Nigeria, working remotely with teams and founders. I move between design and code, which keeps decisions grounded in what the browser can actually do.",
-    "Most of the work I take on carries a lot of information and a lot of consequence — legal research, disputed media, trade, money. The interesting part is the reduction: deciding what someone needs to see in order to trust what they are looking at.",
-    "Alongside client work I build small experiments that test an idea before it becomes a feature — prototypes, tools, and the occasional game.",
+    "I’m David, a frontend engineer and product designer based in Nigeria, working remotely with teams and founders. I move between design and code, which keeps decisions grounded in what the browser can actually do.",
+    "Most of the work I take on carries a lot of information and a lot of consequence — legal research, disputed media, marketplaces, fintech. The interesting part is the reduction: deciding what someone needs to see in order to trust what they are looking at.",
+    "My main tools are React, Next.js, TypeScript and Tailwind CSS, and I’m moving further into backend work. I use AI coding agents to move faster, and I stay responsible for what ships.",
   ],
   contact:
-    "If you are working on something that needs this kind of care, I would like to hear about it. A short note about the problem is enough to start.",
+    "If you are hiring for a frontend or product design role, or working on a product that needs this kind of care, I would like to hear from you. A short note about the problem is enough to start.",
   labels: {
     highlights: "Highlights.",
     projects: "Projects.",

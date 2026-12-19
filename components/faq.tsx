@@ -24,7 +24,7 @@ export function FAQ({
   if (items.length === 0) return null;
 
   return (
-    <section id="faq" className="mt-14 scroll-mt-16">
+    <section id="faq" className="reveal mt-14 scroll-mt-16">
       <SectionLabel>{label}</SectionLabel>
 
       <div className="mt-6">

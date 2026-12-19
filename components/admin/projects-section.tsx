@@ -276,6 +276,18 @@ export function ProjectsSection({
                   rows={3}
                 />
               </Field>
+              <Field
+                label="Implementation"
+                hint="Technical implementation notes for the case study (optional)"
+              >
+                <TextArea
+                  value={item.implementation || ""}
+                  onChange={(v) =>
+                    update(i, { ...item, implementation: v })
+                  }
+                  rows={3}
+                />
+              </Field>
               <Field label="Outcome">
                 <TextArea
                   value={item.result || ""}
@@ -299,10 +311,16 @@ export function ProjectsSection({
                 />
               </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="URL" hint="Leave empty to hide">
+                <Field label="Live URL" hint="Live demo or product link. Leave empty to hide">
                   <Input
                     value={item.url || ""}
                     onChange={(v) => update(i, { ...item, url: v })}
+                  />
+                </Field>
+                <Field label="Source code URL" hint="Public repository link, if any">
+                  <Input
+                    value={item.repo || ""}
+                    onChange={(v) => update(i, { ...item, repo: v })}
                   />
                 </Field>
                 <Field label="Accent Color">

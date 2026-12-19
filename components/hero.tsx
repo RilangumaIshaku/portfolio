@@ -12,6 +12,7 @@ export function Introduction({ content }: { content: SiteContent }) {
   const { site, hero } = content;
 
   const profiles = [
+    ...(site.resumeUrl ? [{ label: "Résumé", href: site.resumeUrl }] : []),
     { label: "X", href: site.socials.twitter },
     { label: "GitHub", href: site.socials.github },
     { label: "LinkedIn", href: site.socials.linkedin },
@@ -19,7 +20,16 @@ export function Introduction({ content }: { content: SiteContent }) {
 
   return (
     <section className="pt-6" aria-labelledby="intro-heading">
-      <p className="text-ink-muted">{site.name}</p>
+      <p className="text-ink-muted">
+        <span className="text-ink">{site.name}</span>
+        {site.tagline && (
+          <>
+            {" "}
+            <span aria-hidden="true">·</span>{" "}
+            {site.tagline}
+          </>
+        )}
+      </p>
 
       <h1
         id="intro-heading"
@@ -64,9 +74,12 @@ export function Introduction({ content }: { content: SiteContent }) {
           {profiles.length > 0 && " or email me at "}
           <span className="whitespace-nowrap">
             <CopyEmail email={site.email} />
-            {site.telegram && (
-              <>
-                {", or on "}
+            {site.telegram ? "," : "."}
+          </span>
+          {site.telegram && (
+            <>
+              {" or on "}
+              <span className="whitespace-nowrap">
                 <a
                   href={site.telegram}
                   target="_blank"
@@ -75,10 +88,10 @@ export function Introduction({ content }: { content: SiteContent }) {
                 >
                   Telegram
                 </a>
-              </>
-            )}
-            .
-          </span>
+                .
+              </span>
+            </>
+          )}
         </p>
       </div>
     </section>

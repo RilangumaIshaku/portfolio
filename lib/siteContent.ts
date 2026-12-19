@@ -12,6 +12,8 @@ export interface SiteContent {
     description: string;
     email: string;
     telegram: string;
+    /** Optional CV link (a path in /public or a full URL). Empty hides it. */
+    resumeUrl?: string;
     socials: {
       github: string;
       linkedin: string;
@@ -55,6 +57,7 @@ export const defaults: SiteContent = {
     description: siteConfig.description,
     email: siteConfig.email,
     telegram: siteConfig.telegram,
+    resumeUrl: siteConfig.resumeUrl,
     socials: { ...siteConfig.socials },
   },
   seo: {
@@ -63,11 +66,12 @@ export const defaults: SiteContent = {
     ogImage: siteConfig.seo.ogImage,
   },
   hero: {
-    headline: "I design and build digital experiences shaped by curiosity.",
+    headline:
+      "Frontend engineer and product designer. I turn complicated product ideas into clear, working interfaces.",
     subtitle:
-      "I work across product design, frontend development, and emerging technology, turning complex ideas into clear, useful digital experiences.",
+      "I design the interface and build it — dashboards, SaaS products and web apps in React, Next.js, TypeScript and Tailwind CSS. I work across design and code, so the first idea and the final shipped detail stay close.",
     approach:
-      "I'm interested in the systems behind the interface — how products work, how people use them, and how thoughtful design can make complicated things feel simple.",
+      "Most of my work sits where a lot of information meets a decision — research tools, marketplaces, fintech dashboards. I use AI coding agents to move faster, and I stay accountable for what ships.",
     ctaPrimary: "Work with me",
     ctaSecondary: "View work",
     ctaPrimaryTarget: "#contact",

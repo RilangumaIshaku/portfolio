@@ -2,10 +2,11 @@
   "site": {
     "name": "David Ishaku",
     "brand": "David",
-    "tagline": "Product design & frontend engineering",
-    "description": "I design and build digital experiences shaped by curiosity — working across product design, frontend development and emerging technology.",
+    "tagline": "Frontend Engineer & Product Designer",
+    "description": "Frontend engineer and product designer based in Nigeria, working remotely. I design and build product interfaces with React, Next.js, TypeScript and Tailwind CSS.",
     "email": "davidishaku560@gmail.com",
     "telegram": "https://t.me/rilanguma",
+    "resumeUrl": "",
     "socials": {
       "github": "https://github.com/RilangumaIshaku",
       "linkedin": "https://linkedin.com/in/Rilanguma",
@@ -13,14 +14,14 @@
     }
   },
   "seo": {
-    "title": "David Ishaku — Product Designer & Frontend Engineer",
-    "description": "I design and build digital experiences shaped by curiosity — working across product design, frontend development and emerging technology.",
+    "title": "David Ishaku — Frontend Engineer & Product Designer",
+    "description": "Frontend engineer and product designer building clear, polished product interfaces — dashboards, SaaS tools and web apps — with React, Next.js, TypeScript and Tailwind CSS.",
     "ogImage": ""
   },
   "hero": {
-    "headline": "I design and build digital experiences shaped by curiosity.",
-    "subtitle": "I work across product design, frontend development, and emerging technology, turning complex ideas into clear, useful digital experiences.",
-    "approach": "I'm interested in the systems behind the interface — how products work, how people use them, and how thoughtful design can make complicated things feel simple.",
+    "headline": "Frontend engineer and product designer. I turn complicated product ideas into clear, working interfaces.",
+    "subtitle": "I design the interface and build it — dashboards, SaaS products and web apps in React, Next.js, TypeScript and Tailwind CSS. I work across design and code, so the first idea and the final shipped detail stay close.",
+    "approach": "Most of my work sits where a lot of information meets a decision — research tools, marketplaces, fintech dashboards. I use AI coding agents to move faster, and I stay accountable for what ships.",
     "ctaPrimary": "Work with me",
     "ctaSecondary": "View work",
     "ctaPrimaryTarget": "#contact",

@@ -2,14 +2,17 @@ interface FooterSite {
   name: string;
   email: string;
   telegram?: string;
+  resumeUrl?: string;
   socials: { github: string; linkedin: string; twitter: string };
 }
 
 export function Footer({ site }: { site: FooterSite }) {
   const links = [
-    { label: "About", href: "#about" },
-    { label: "FAQ", href: "#faq" },
+    // Root-relative anchors so they also work on /work and case-study pages.
+    { label: "About", href: "/#about" },
+    { label: "FAQ", href: "/#faq" },
     { label: "Email", href: `mailto:${site.email}` },
+    { label: "Résumé", href: site.resumeUrl ?? "" },
     { label: "Telegram", href: site.telegram ?? "" },
     { label: "GitHub", href: site.socials.github },
     { label: "LinkedIn", href: site.socials.linkedin },

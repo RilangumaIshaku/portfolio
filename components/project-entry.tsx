@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/projects";
+import { TiltFrame } from "@/components/tilt-media";
 
 /**
  * A single project presentation: the image at its own aspect ratio on a flat
@@ -14,6 +15,7 @@ export function ProjectEntry({
   priority = false,
   highlight = false,
   visuals = false,
+  headingLevel = "h3",
 }: {
   project: Project;
   compact?: boolean;
@@ -22,33 +24,40 @@ export function ProjectEntry({
   highlight?: boolean;
   /** Whether the project has any imagery to show on its visuals route. */
   visuals?: boolean;
+  /** Keep the outline correct: h3 on the homepage, h2 on the work index. */
+  headingLevel?: "h2" | "h3";
 }) {
   const href = `/work/${project.id}`;
   const visualsHref = `${href}/visuals`;
+  const Heading = headingLevel;
+
+  const stage = (
+    <Link
+      href={href}
+      aria-label={`${project.title} — ${project.tagline ?? project.category}`}
+      data-media-cursor={project.image ? "eye" : undefined}
+      className={cn(
+        "stage stage-hover block",
+        project.image ? "stage-natural" : "aspect-[16/9]"
+      )}
+    >
+      {project.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.image}
+          alt={`${project.title} — ${project.category}`}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ) : (
+        <ProjectPlaceholder project={project} />
+      )}
+    </Link>
+  );
 
   return (
     <article className="group">
-      <Link
-        href={href}
-        aria-label={`${project.title} — ${project.tagline ?? project.category}`}
-        data-media-cursor={project.image ? "eye" : undefined}
-        className={cn(
-          "stage stage-hover block",
-          project.image ? "stage-natural" : "aspect-[16/9]"
-        )}
-      >
-        {project.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={project.image}
-            alt={`${project.title} — ${project.category}`}
-            loading={priority ? "eager" : "lazy"}
-            decoding="async"
-          />
-        ) : (
-          <ProjectPlaceholder project={project} />
-        )}
-      </Link>
+      {project.image ? <TiltFrame>{stage}</TiltFrame> : stage}
 
       {highlight && visuals && (
         <div className="mt-4 flex justify-center">
@@ -64,11 +73,11 @@ export function ProjectEntry({
           {project.year ? `. ${project.year}` : "."}
         </p>
 
-        <h3 className="mt-2 text-ink">
+        <Heading className="mt-2 text-ink">
           <Link href={href} className="transition-colors hover:text-ink-muted">
             {project.tagline ?? project.description}
           </Link>
-        </h3>
+        </Heading>
 
         {!compact && <p className="mt-2 text-ink-muted">{project.description}</p>}
 
@@ -101,6 +110,18 @@ export function ProjectEntry({
               className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
             >
               Visit
+              <ArrowUpRight size={15} strokeWidth={1.5} />
+            </a>
+          )}
+
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
+            >
+              Source
               <ArrowUpRight size={15} strokeWidth={1.5} />
             </a>
           )}

@@ -17,9 +17,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     storage,
     env: {
-      GITHUB_TOKEN: process.env.GITHUB_TOKEN
-        ? `✅ set (starts with ${process.env.GITHUB_TOKEN.substring(0, 8)}...)`
-        : "❌ NOT SET",
+      GITHUB_TOKEN: process.env.GITHUB_TOKEN ? "✅ set" : "❌ NOT SET",
       GITHUB_REPO: process.env.GITHUB_REPO
         ? `✅ ${process.env.GITHUB_REPO}`
         : "❌ NOT SET",

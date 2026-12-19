@@ -10,7 +10,7 @@ export function About({
   if (paragraphs.length === 0) return null;
 
   return (
-    <section id="about" className="mt-14 scroll-mt-16">
+    <section id="about" className="reveal mt-14 scroll-mt-16">
       <SectionLabel>{label}</SectionLabel>
 
       <div className="mt-6 space-y-6 text-ink-muted">

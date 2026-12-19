@@ -77,6 +77,15 @@ export function SiteSection({
               onChange={(v) => u("telegram", v)}
             />
           </Field>
+          <Field
+            label="Résumé / CV link"
+            hint="Upload the file to public/ first, then enter /resume.pdf. Leave empty to hide."
+          >
+            <Input
+              value={data.resumeUrl ?? ""}
+              onChange={(v) => u("resumeUrl", v)}
+            />
+          </Field>
         </div>
       </Card>
       <Card>

@@ -53,11 +53,13 @@ def set_bot_status(status_str, logs_list, last_scan_result=None):
 
 def is_bot_enabled() -> bool:
     res = _redis_req("GET", "portfolio:bot_enabled")
-    if not res:
-        return False
+    # The bot runs by default; only an explicit "false" (set from the admin
+    # panel's Stop button) turns it off.
+    if res is None or res == "":
+        return True
     try:
         if isinstance(res, str):
-            return json.loads(res)
+            return bool(json.loads(res))
         return bool(res)
     except Exception:
-        return False
+        return True

@@ -43,7 +43,7 @@ export default function Image() {
             maxWidth: 900,
           }}
         >
-          I design and build digital experiences shaped by curiosity.
+          Frontend engineer and product designer. I turn complicated product ideas into clear, working interfaces.
         </div>
 
         <div
@@ -55,7 +55,7 @@ export default function Image() {
             color: "#6f6f69",
           }}
         >
-          <span>Product design · Frontend engineering</span>
+          <span>Frontend engineering · Product design</span>
           <span>davidishaku560@gmail.com</span>
         </div>
       </div>

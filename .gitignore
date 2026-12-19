@@ -41,3 +41,6 @@ scripts/job-bot/jobs.db
 scripts/job-bot/jobs.db-journal
 scripts/job-bot/__pycache__/
 data/jobs.json
+
+# contact form submissions (local dev)
+data/contact-submissions.json

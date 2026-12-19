@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
 
     if (action === "status") {
       const botStatus = await readData<any>("bot_status", { status: "idle", logs: [], lastScanResult: null });
-      const isEnabled = await readData<boolean>("bot_enabled", false);
+      const isEnabled = await readData<boolean>("bot_enabled", true);
       // If the bot is supposed to be running (enabled) but status is idle, we show it as "running" (background mode)
       if (isEnabled && botStatus.status === "idle") {
         botStatus.status = "running";

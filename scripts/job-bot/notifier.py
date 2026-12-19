@@ -1,8 +1,14 @@
+import html
 import os
 import requests
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+
+
+def _esc(value) -> str:
+    """Escape text for Telegram's HTML parse mode."""
+    return html.escape(str(value or ""), quote=False)
 
 
 def send_telegram_message(text: str):
@@ -24,18 +30,18 @@ def send_telegram_message(text: str):
 
 def format_job_message(job: dict) -> str:
     flag = "🔥" if job.get("high_priority") else "•"
-    lines = [f"{flag} <b>{job['title']}</b>"]
+    lines = [f"{flag} <b>{_esc(job.get('title'))}</b>"]
     parts = []
     if job.get("company"):
-        parts.append(job["company"])
+        parts.append(_esc(job["company"]))
     if job.get("location"):
-        parts.append(job["location"])
+        parts.append(_esc(job["location"]))
     if parts:
         lines.append(" — ".join(parts))
     if job.get("salary"):
-        lines.append(f"💰 {job['salary']}")
-    lines.append(f"📡 {job['source']} | ⭐ {job.get('score', 0)} keywords matched")
-    lines.append(job["url"])
+        lines.append(f"💰 {_esc(job['salary'])}")
+    lines.append(f"📡 {_esc(job.get('source'))} | ⭐ {job.get('score', 0)} keywords matched")
+    lines.append(_esc(job.get("url")))
     return "\n".join(lines)
 
 

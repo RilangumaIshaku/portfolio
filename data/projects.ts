@@ -19,6 +19,8 @@ export interface Project {
   role?: string;
   challenge?: string;
   approach?: string;
+  /** Technical implementation notes for the case study. */
+  implementation?: string;
   result?: string;
   isConcept?: boolean;
   conceptLabel?: string;
@@ -26,7 +28,10 @@ export interface Project {
   image: string;
   gallery?: ProjectGalleryItem[];
   video?: string;
+  /** Live demo or product URL. */
   url?: string;
+  /** Public source code URL, when the repository is open. */
+  repo?: string;
   color: string;
 }
 

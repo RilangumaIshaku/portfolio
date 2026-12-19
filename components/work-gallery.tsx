@@ -152,6 +152,7 @@ export function WorkGallery({
             project={project}
             compact
             visuals={visuals.includes(project.id)}
+            headingLevel="h2"
           />
         ))}
       </div>

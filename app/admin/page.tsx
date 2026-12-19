@@ -17,11 +17,11 @@ import {
   FolderOpen,
   FileText,
   Menu,
+  Mail,
 } from "lucide-react";
 
 // ── Types ───────────────────────────────────────────────────
 import type { SiteContent } from "@/components/admin/types";
-import { DEFAULT_COPY } from "@/lib/content-defaults";
 
 // ── Section components ──────────────────────────────────────
 import { HeroSection } from "@/components/admin/hero-section";
@@ -33,6 +33,7 @@ import { ImagesSection } from "@/components/admin/images-section";
 import { LinksSection } from "@/components/admin/links-section";
 import { CopySection } from "@/components/admin/copy-section";
 import { JobsSection } from "@/components/admin/jobs-section";
+import { MessagesSection } from "@/components/admin/messages-section";
 
 type Section =
   | "hero"
@@ -43,7 +44,8 @@ type Section =
   | "site"
   | "images"
   | "links"
-  | "jobs";
+  | "jobs"
+  | "messages";
 
 interface NavItem {
   id: Section;
@@ -61,46 +63,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: "site", label: "Site Info", icon: Globe, group: "Settings" },
   { id: "images", label: "Images", icon: ImageIcon, group: "Settings" },
   { id: "links", label: "Links & SEO", icon: Link, group: "Settings" },
+  { id: "messages", label: "Messages", icon: Mail, group: "Tools" },
   { id: "jobs", label: "Job Scraper", icon: Briefcase, group: "Tools" },
 ];
-
-const defaultContent: SiteContent = {
-  site: {
-    name: "David Ishaku",
-    brand: "David",
-    tagline: "Web Developer & Designer",
-    description:
-      "I design and develop fast, modern, responsive websites for businesses and startups.",
-    email: "davidishaku560@gmail.com",
-    telegram: "https://t.me/rilanguma",
-    socials: {
-      github: "https://github.com/RilangumaIshaku",
-      linkedin: "https://linkedin.com/in/Rilanguma",
-      twitter: "https://twitter.com/rilanguma",
-    },
-  },
-  seo: {
-    title: "David Ishaku — Web Developer & Designer",
-    description:
-      "Freelance web developer crafting modern, responsive websites.",
-    ogImage: "",
-  },
-  hero: {
-    headline:
-      "Hey, I'm David. I design premium & high-converting experiences.",
-    subtitle:
-      "Designing and developing fast, modern, responsive websites for businesses and startups that want to stand out and convert.",
-    ctaPrimary: "Start a Project",
-    ctaSecondary: "View My Work",
-    ctaPrimaryTarget: "#contact",
-    ctaSecondaryTarget: "#work",
-  },
-  images: { profile: "", projects: {} },
-  links: {
-    ctaTarget: "#contact",
-  },
-  copy: DEFAULT_COPY,
-};
 
 // ── Component ───────────────────────────────────────────────
 export default function AdminPage() {
@@ -424,6 +389,7 @@ export default function AdminPage() {
             <a
               href="/"
               target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 h-9 rounded-xl text-xs text-white/30 hover:text-white/50 hover:bg-white/[0.04] transition-all"
             >
               <Eye size={13} /> Preview
@@ -582,6 +548,7 @@ export default function AdminPage() {
                   loading={loading}
                 />
               )}
+              {activeSection === "messages" && <MessagesSection token={token!} />}
             </>
           )}
         </div>

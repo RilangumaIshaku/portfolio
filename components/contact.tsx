@@ -22,16 +22,24 @@ const inputClasses =
  * fields. Submissions still go through the existing /api/contact route, so
  * rate limiting, storage and email delivery are unchanged.
  */
+const STATUS_DOT: Record<string, string> = {
+  green: "#22c55e",
+  yellow: "#eab308",
+  red: "#ef4444",
+};
+
 export function Contact({
   email,
   telegram,
   intro,
   label = "Contact.",
+  availability,
 }: {
   email: string;
   telegram?: string;
   intro?: string;
   label?: string;
+  availability?: { status?: string; color?: string };
 }) {
   const [formData, setFormData] = useState<FormData>(EMPTY);
   const [status, setStatus] = useState<Status>("idle");
@@ -67,10 +75,24 @@ export function Contact({
   };
 
   return (
-    <section id="contact" className="mt-14 scroll-mt-16">
+    <section id="contact" className="reveal mt-14 scroll-mt-16">
       <SectionLabel>{label}</SectionLabel>
 
-      <div className="mt-6">
+      {availability?.status && (
+        <p className="mt-6 flex items-center gap-2 text-ink">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full"
+            style={{
+              backgroundColor:
+                STATUS_DOT[availability.color ?? "green"] ?? STATUS_DOT.green,
+            }}
+          />
+          {availability.status}
+        </p>
+      )}
+
+      <div className={availability?.status ? "mt-3" : "mt-6"}>
         <p className="text-ink-muted">{intro}</p>
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
           <a href={`mailto:${email}`} className="link">

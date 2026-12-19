@@ -106,6 +106,7 @@ const SECTION_FILES: Record<string, string> = {
 
 const AVAILABILITY_PATH = path.join(DATA_DIR, "availability.json");
 const CONTENT_PATH = path.join(DATA_DIR, "site-content.json");
+const CONTACT_SUBMISSIONS_PATH = path.join(DATA_DIR, "contact-submissions.json");
 
 // ── GitHub repo file paths (relative to repo root) ─────────
 const GITHUB_FILE_PATHS: Record<string, string> = {
@@ -118,6 +119,7 @@ const GITHUB_FILE_PATHS: Record<string, string> = {
   jobs: "data/jobs.json",
   availability: "data/availability.json",
   content: "data/site-content.json",
+  contact_submissions: "data/contact-submissions.json",
 };
 
 export const SECTION_KEYS = Object.keys(SECTION_FILES);
@@ -240,6 +242,7 @@ async function githubWriteFile(
 function resolveFilePath(section: string): string | null {
   if (section === "availability") return AVAILABILITY_PATH;
   if (section === "content") return CONTENT_PATH;
+  if (section === "contact_submissions") return CONTACT_SUBMISSIONS_PATH;
   return SECTION_FILES[section] || null;
 }
 

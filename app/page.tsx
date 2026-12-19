@@ -6,6 +6,7 @@ import { About } from "@/components/about";
 import { FAQ } from "@/components/faq";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { ctaHref, getSiteContentAsync } from "@/lib/siteContent";
 import { readData } from "@/lib/data-store";
 import { getProjects, withUploadedImages } from "@/lib/projects";
@@ -14,11 +15,12 @@ import { getProjects, withUploadedImages } from "@/lib/projects";
 export const revalidate = 60;
 
 export default async function Home() {
-  const [content, capabilities, faqData, storedProjects] = await Promise.all([
+  const [content, capabilities, faqData, storedProjects, availability] = await Promise.all([
     getSiteContentAsync(),
     readData<{ title: string; description: string }[]>("services", []),
     readData<{ question: string; answer: string }[]>("faq", []),
     getProjects(),
+    readData<{ status?: string; color?: string }>("availability", {}),
   ]);
 
   // Stored project edits win over the bundled records; admin-uploaded imagery
@@ -27,6 +29,7 @@ export default async function Home() {
 
   return (
     <>
+      <ScrollProgress />
       <div className="shell pt-12">
         <div className="enter">
           <SiteHeader
@@ -65,6 +68,7 @@ export default async function Home() {
             telegram={content.site.telegram}
             intro={content.copy.contact}
             label={content.copy.labels.contact}
+            availability={availability}
           />
         </main>
       </div>

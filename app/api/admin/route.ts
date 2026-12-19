@@ -4,8 +4,9 @@ import { readData, writeData, SECTION_KEYS, USE_KV, getStorageInfo } from "@/lib
 import { createToken, verifyToken } from "@/lib/auth";
 import { uploadImage } from "@/lib/image-upload";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
-import { mergeWithDefaults } from "@/lib/siteContent";
-import { DEFAULT_COPY, type SiteCopy } from "@/lib/content-defaults";
+import { mergeWithDefaults, defaults } from "@/lib/siteContent";
+import type { SiteCopy } from "@/lib/content-defaults";
+import { invalidateContentCache } from "@/lib/content-cache";
 
 // Brute-force protection: 10 login attempts per IP per 15 minutes.
 const LOGIN_LIMIT = 10;
@@ -19,69 +20,16 @@ interface AvailabilityData {
   updatedAt: string;
 }
 
-interface SiteContent {
-  site: {
-    name: string;
-    brand: string;
-    tagline: string;
-    description: string;
-    email: string;
-    telegram: string;
-    socials: { github: string; linkedin: string; twitter: string };
-  };
-  seo: { title: string; description: string; ogImage: string };
-  hero: {
-    headline: string;
-    subtitle: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    ctaPrimaryTarget: string;
-    ctaSecondaryTarget: string;
-  };
-  images: { profile: string; projects: Record<string, string> };
-  links: { ctaTarget: string };
-  copy: SiteCopy;
-}
+// Default content lives in lib/siteContent so the admin API, the admin panel
+// and the public pages can never drift apart again.
 
-const defaultContent: SiteContent = {
-  site: {
-    name: "David Ishaku",
-    brand: "David",
-    tagline: "Web Developer & Designer",
-    description:
-      "I design and develop fast, modern, responsive websites for businesses and startups.",
-    email: "davidishaku560@gmail.com",
-    telegram: "https://t.me/rilanguma",
-    socials: {
-      github: "https://github.com/RilangumaIshaku",
-      linkedin: "https://linkedin.com/in/Rilanguma",
-      twitter: "https://twitter.com/rilanguma"
-    },
-  },
-  seo: {
-    title: "David Ishaku — Web Developer & Designer",
-    description: "Freelance web developer crafting modern, responsive websites.",
-    ogImage: "",
-  },
-  hero: {
-    headline: "Hey, I'm David. I design premium & high-converting experiences.",
-    subtitle:
-      "Designing and developing fast, modern, responsive websites for businesses and startups that want to stand out and convert.",
-    ctaPrimary: "Start a Project",
-    ctaSecondary: "View My Work",
-    ctaPrimaryTarget: "#contact",
-    ctaSecondaryTarget: "#work",
-  },
-  images: { profile: "", projects: {} },
-  links: {
-    ctaTarget: "#contact",
-  },
-  copy: DEFAULT_COPY,
-};
+// Largest image accepted by the upload endpoint.
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 // ── Helper: invalidate homepage ISR cache ──────────────────
 function bustCache() {
   revalidatePath("/");
+  invalidateContentCache();
 }
 
 // ── POST /api/admin ────────────────────────────────────────
@@ -100,6 +48,13 @@ export async function POST(request: NextRequest) {
 
       if (!file) {
         return NextResponse.json({ error: "No file" }, { status: 400 });
+      }
+
+      if (file.size > MAX_UPLOAD_BYTES) {
+        return NextResponse.json(
+          { error: "Image is too large. The limit is 10 MB." },
+          { status: 413 }
+        );
       }
 
       // Uploads are images only. Derive the extension from the declared MIME
@@ -139,8 +94,8 @@ export async function POST(request: NextRequest) {
       // Update content in KV/data store regardless of upload method
       if (key === "profile" || key.startsWith("project-")) {
         const content = mergeWithDefaults(
-        await readData<SiteContent>("content", defaultContent)
-      );
+          await readData("content", defaults)
+        );
         if (key === "profile") {
           content.images.profile = url;
         } else if (key.startsWith("project-")) {
@@ -239,7 +194,7 @@ export async function POST(request: NextRequest) {
     // ── Get site content ──
     if (action === "get-content") {
       const content = mergeWithDefaults(
-        await readData<SiteContent>("content", defaultContent)
+        await readData("content", defaults)
       );
       return NextResponse.json({ success: true, data: content });
     }
@@ -252,7 +207,7 @@ export async function POST(request: NextRequest) {
       }
 
       const content = mergeWithDefaults(
-        await readData<SiteContent>("content", defaultContent)
+        await readData("content", defaults)
       );
 
       if (section === "site") {
@@ -422,6 +377,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, data: items });
     }
 
+    // ── List contact form messages ──
+    if (action === "get-messages") {
+      const messages = await readData<unknown[]>("contact_submissions", []);
+      return NextResponse.json({
+        success: true,
+        data: [...messages].reverse(),
+      });
+    }
+
     // ── Download jobs as CSV ──
     if (action === "download-jobs") {
       const { date } = body;
@@ -434,7 +398,13 @@ export async function POST(request: NextRequest) {
 
       const header = "ID,Source,Title,Company,URL,Score,High Priority,Salary,Location,Tags,Keywords Matched,Found At";
       const rows = filtered.map((j: any) => {
-        const escape = (s: string) => `"${(s || "").replace(/"/g, '""')}"`;
+        // Quote every cell and neutralise values that a spreadsheet would read
+        // as a formula (=, +, -, @, tab, carriage return).
+        const escape = (s: unknown) => {
+          let value = typeof s === "string" ? s : String(s ?? "");
+          if (/^[=+\-@\t\r]/.test(value)) value = "'" + value;
+          return `"${value.replace(/"/g, '""')}"`;
+        };
         return [
           escape(j.id),
           escape(j.source),

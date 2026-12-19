@@ -67,7 +67,7 @@ function WorkWithMeLabel() {
     <span className="pill__labels">
       <span className="pill__label">Work with me</span>
       <span className="pill__label pill__label--alt" aria-hidden="true">
-        Book a call
+        Get in touch
       </span>
     </span>
   );

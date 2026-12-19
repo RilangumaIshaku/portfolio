@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-url";
-import { projects } from "@/data/projects";
+import { getProjects, withUploadedImages } from "@/lib/projects";
+import { getSiteContentAsync } from "@/lib/siteContent";
 import { hasVisuals } from "@/lib/project-visuals";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
+
+  // Use the same project list the pages render, so admin edits show up here too.
+  const [content, storedProjects] = await Promise.all([
+    getSiteContentAsync(),
+    getProjects(),
+  ]);
+  const projects = withUploadedImages(storedProjects, content.images.projects);
 
   return [
     {
@@ -28,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
 
       // Only projects with imagery get a visuals route.
-      if (!hasVisuals(project)) return [page];
+      if (!hasVisuals(project, content.images.projects)) return [page];
 
       return [
         page,

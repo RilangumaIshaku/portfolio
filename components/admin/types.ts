@@ -8,6 +8,7 @@ export interface SiteContent {
     description: string;
     email: string;
     telegram: string;
+    resumeUrl?: string;
     socials: { github: string; linkedin: string; twitter: string };
   };
   seo: { title: string; description: string; ogImage: string };

@@ -19,7 +19,7 @@ export function Capabilities({
   if (items.length === 0) return null;
 
   return (
-    <section id="capabilities" className="mt-14 scroll-mt-16">
+    <section id="capabilities" className="reveal mt-14 scroll-mt-16">
       <SectionLabel>{label}</SectionLabel>
 
       <dl className="mt-6">
