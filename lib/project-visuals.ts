@@ -13,7 +13,10 @@ export function getProjectVisuals(
   const hero = uploadedImages[project.id] || project.image;
   const items: ProjectGalleryItem[] = [];
 
-  if (hero) items.push({ src: hero });
+  if (hero) {
+    const matching = project.gallery?.find((item) => item?.src === hero);
+    items.push({ ...matching, src: hero });
+  }
 
   for (const item of project.gallery ?? []) {
     if (!item?.src) continue;

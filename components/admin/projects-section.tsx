@@ -17,6 +17,23 @@ import {
   uploadFile,
 } from "./primitives";
 import { PROJECT_IDS } from "./types";
+import { galleryTypes } from "@/lib/gallery-types";
+
+function GalleryTypeSelect({ value, onChange, inherit = false, label }: {
+  value?: string;
+  onChange: (value: string) => void;
+  inherit?: boolean;
+  label: string;
+}) {
+  return (
+    <select aria-label={label} value={value || (inherit ? "" : "Web")}
+      onChange={(event) => onChange(event.target.value)}
+      className="w-full h-10 px-3 rounded-xl bg-neutral-900 border border-white/10 text-white text-sm">
+      {inherit && <option value="">Use project category</option>}
+      {galleryTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+    </select>
+  );
+}
 
 export function ProjectsSection({
   data,
@@ -165,6 +182,10 @@ export function ProjectsSection({
                 onUpload={(f) => uploadImg(i, f)}
                 loading={imgLoading === i}
               />
+              <Field label="Gallery category" hint="Default category for this project's images.">
+                <GalleryTypeSelect label="Project gallery category" value={item.visualType}
+                  onChange={(visualType) => update(i, { ...item, visualType })} />
+              </Field>
               <Field
                 label="Gallery"
                 hint="Extra case-study images. Upload, then Save to apply."
@@ -190,6 +211,9 @@ export function ProjectsSection({
                         }
                         placeholder="Caption (optional)"
                       />
+                      <GalleryTypeSelect label={`Image ${gi + 1} gallery category`} inherit
+                        value={shot.visualType}
+                        onChange={(visualType) => updateGalleryImage(i, gi, { visualType })} />
                       <button
                         onClick={() => removeGalleryImage(i, gi)}
                         className="text-[11px] text-white/25 hover:text-red-400/70 transition-colors"

@@ -1,8 +1,10 @@
 import projectsData from "./projects.json";
+import type { GalleryType } from "@/lib/gallery-types";
 
 export interface ProjectGalleryItem {
   src: string;
   caption?: string;
+  visualType?: GalleryType;
 }
 
 export interface Project {
@@ -10,6 +12,8 @@ export interface Project {
   title: string;
   year?: string;
   category: string;
+  /** Default category for images in the work gallery. Individual images can override it. */
+  visualType?: GalleryType;
   /** Completed · In development · Prototype · Experiment · Concept */
   status?: string;
   /** One-line statement used as the project title in listings. */
