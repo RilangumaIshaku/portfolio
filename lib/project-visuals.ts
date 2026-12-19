@@ -1,5 +1,14 @@
 import type { Project, ProjectGalleryItem } from "@/data/projects";
 
+// These two uploaded files contain the same image under different names.
+const imageAliases: Record<string, string> = {
+  "/uploads/project-kasuwa-1787472899158.png": "/uploads/project-kasuwa-image-1787472764271.png",
+};
+
+function imageKey(src: string): string {
+  return imageAliases[src] || src;
+}
+
 /**
  * Every image a project actually has: the hero (with any admin override) first,
  * then the gallery, with duplicates removed. Used by the visuals route, the
@@ -14,13 +23,13 @@ export function getProjectVisuals(
   const items: ProjectGalleryItem[] = [];
 
   if (hero) {
-    const matching = project.gallery?.find((item) => item?.src === hero);
+    const matching = project.gallery?.find((item) => item?.src && imageKey(item.src) === imageKey(hero));
     items.push({ ...matching, src: hero });
   }
 
   for (const item of project.gallery ?? []) {
     if (!item?.src) continue;
-    if (items.some((existing) => existing.src === item.src)) continue;
+    if (items.some((existing) => imageKey(existing.src) === imageKey(item.src))) continue;
     items.push(item);
   }
 
