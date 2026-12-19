@@ -19,13 +19,16 @@ export function Capabilities({
   if (items.length === 0) return null;
 
   return (
-    <section id="capabilities" className="reveal mt-14 scroll-mt-16">
-      <SectionLabel>{label}</SectionLabel>
+    <section id="capabilities" className="mt-14 scroll-mt-16">
+      <div data-reveal>
+        <SectionLabel>{label}</SectionLabel>
+      </div>
 
-      <dl className="mt-6">
+      <dl className="mt-6" data-reveal-group>
         {items.map((item) => (
           <div
             key={item.title}
+            data-reveal-item
             className="grid gap-1.5 border-b border-rule py-4 md:grid-cols-[minmax(0,13rem)_1fr] md:gap-10"
           >
             <dt className="text-[0.9375rem] leading-[1.45] text-ink">

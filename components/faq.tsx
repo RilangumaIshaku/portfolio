@@ -24,17 +24,19 @@ export function FAQ({
   if (items.length === 0) return null;
 
   return (
-    <section id="faq" className="reveal mt-14 scroll-mt-16">
-      <SectionLabel>{label}</SectionLabel>
+    <section id="faq" className="mt-14 scroll-mt-16">
+      <div data-reveal>
+        <SectionLabel>{label}</SectionLabel>
+      </div>
 
-      <div className="mt-6">
+      <div className="mt-6" data-reveal-group>
         {items.map((item, index) => {
           const isOpen = openIndex === index;
           const panelId = `faq-panel-${index}`;
           const buttonId = `faq-button-${index}`;
 
           return (
-            <div key={item.question} className="border-b border-rule">
+            <div key={item.question} data-reveal-item className="border-b border-rule">
               <h3>
                 <button
                   id={buttonId}

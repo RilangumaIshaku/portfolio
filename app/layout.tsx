@@ -5,6 +5,7 @@ import "./globals.css";
 import { getSiteContentAsync } from "@/lib/siteContent";
 import { JsonLd } from "@/components/json-ld";
 import { MediaCursor } from "@/components/media-cursor";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SITE_URL, absoluteUrl } from "@/lib/site-url";
@@ -101,6 +102,7 @@ export default function RootLayout({
         />
         <JsonLd />
         {children}
+        <SmoothScroll />
         <MediaCursor />
         <ThemeToggle />
         <SoundToggle />

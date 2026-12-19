@@ -56,7 +56,7 @@ export function ProjectEntry({
   );
 
   return (
-    <article className="group">
+    <article className="group" data-reveal>
       {project.image ? <TiltFrame>{stage}</TiltFrame> : stage}
 
       {highlight && visuals && (

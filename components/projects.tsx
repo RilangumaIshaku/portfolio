@@ -22,7 +22,9 @@ export function Work({
   return (
     <>
       <section id="work" className="mt-11 scroll-mt-16">
-        <SectionLabel>{labels.highlights}</SectionLabel>
+        <div data-reveal>
+          <SectionLabel>{labels.highlights}</SectionLabel>
+        </div>
         <div className="mt-6">
           <ProjectEntry
             project={highlight}
@@ -35,7 +37,9 @@ export function Work({
 
       {rest.length > 0 && (
         <section id="projects" className="mt-14 scroll-mt-16">
-          <SectionLabel>{labels.projects}</SectionLabel>
+          <div data-reveal>
+            <SectionLabel>{labels.projects}</SectionLabel>
+          </div>
           <div className="mt-6 space-y-10">
             {rest.map((project) => (
               <ProjectEntry

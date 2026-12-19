@@ -75,11 +75,13 @@ export function Contact({
   };
 
   return (
-    <section id="contact" className="reveal mt-14 scroll-mt-16">
-      <SectionLabel>{label}</SectionLabel>
+    <section id="contact" className="mt-14 scroll-mt-16">
+      <div data-reveal>
+        <SectionLabel>{label}</SectionLabel>
+      </div>
 
       {availability?.status && (
-        <p className="mt-6 flex items-center gap-2 text-ink">
+        <p className="mt-6 flex items-center gap-2 text-ink" data-reveal>
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full"
@@ -92,7 +94,7 @@ export function Contact({
         </p>
       )}
 
-      <div className={availability?.status ? "mt-3" : "mt-6"}>
+      <div className={availability?.status ? "mt-3" : "mt-6"} data-reveal>
         <p className="text-ink-muted">{intro}</p>
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
           <a href={`mailto:${email}`} className="link">
@@ -122,7 +124,7 @@ export function Contact({
           days.
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-9">
+        <form onSubmit={handleSubmit} className="mt-9" data-reveal>
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block">
               <span className="meta block text-ink-faint">Name</span>

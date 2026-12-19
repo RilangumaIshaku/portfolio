@@ -30,7 +30,7 @@ export default async function Home() {
   return (
     <>
       <ScrollProgress />
-      <div className="shell pt-12">
+      <div className="shell-wide pt-6">
         <div className="enter">
           <SiteHeader
             site={content.site}
@@ -38,12 +38,12 @@ export default async function Home() {
             ctaHref={ctaHref(content.links.ctaTarget)}
           />
         </div>
+      </div>
 
-        <main>
-          <div className="enter enter-delay-1">
-            <Introduction content={content} />
-          </div>
+      <main>
+        <Introduction content={content} />
 
+        <div className="shell">
           <div className="enter enter-delay-2">
             <Work projects={projects} labels={content.copy.labels} />
           </div>
@@ -70,8 +70,8 @@ export default async function Home() {
             label={content.copy.labels.contact}
             availability={availability}
           />
-        </main>
-      </div>
+        </div>
+      </main>
 
       <Footer site={content.site} />
     </>

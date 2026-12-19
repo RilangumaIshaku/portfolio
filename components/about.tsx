@@ -10,12 +10,16 @@ export function About({
   if (paragraphs.length === 0) return null;
 
   return (
-    <section id="about" className="reveal mt-14 scroll-mt-16">
-      <SectionLabel>{label}</SectionLabel>
+    <section id="about" className="mt-14 scroll-mt-16">
+      <div data-reveal>
+        <SectionLabel>{label}</SectionLabel>
+      </div>
 
-      <div className="mt-6 space-y-6 text-ink-muted">
+      <div className="mt-6 space-y-6 text-ink-muted" data-reveal-group>
         {paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
+          <p key={index} data-reveal-item>
+            {paragraph}
+          </p>
         ))}
       </div>
     </section>
