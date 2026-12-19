@@ -18,6 +18,7 @@ import {
   getProjectAsync,
 } from "@/lib/projects";
 import { getProjectVisuals } from "@/lib/project-visuals";
+import { LetterMotion } from "@/components/letter-motion";
 
 export const revalidate = 60;
 
@@ -123,7 +124,7 @@ export default async function CaseStudyPage({
           <header id="introduction" className="scroll-mt-24 px-4 text-center md:px-0">
             <div className="flex flex-wrap items-center justify-center gap-[0.625rem]">
               <h1 className="display-serif text-[1.5rem] leading-[1.5]">
-                {project.title}
+                <LetterMotion text={project.title} />
               </h1>
               {project.url && (
                 <a
@@ -132,7 +133,7 @@ export default async function CaseStudyPage({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-full bg-panel px-1.5 py-1 text-[0.75rem] leading-none text-ink transition-colors hover:bg-panel-soft"
                 >
-                  Visit
+                  <LetterMotion text="Visit" />
                   <ArrowUpRight size={11} strokeWidth={1.8} />
                 </a>
               )}
@@ -143,7 +144,7 @@ export default async function CaseStudyPage({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-full bg-panel px-1.5 py-1 text-[0.75rem] leading-none text-ink transition-colors hover:bg-panel-soft"
                 >
-                  Source
+                  <LetterMotion text="Source" />
                   <ArrowUpRight size={11} strokeWidth={1.8} />
                 </a>
               )}
@@ -151,7 +152,7 @@ export default async function CaseStudyPage({
 
             <p className="mt-4 text-meta text-ink-faint">{project.year}</p>
 
-            <p className="mx-auto mt-6 text-ink">{project.description}</p>
+            <p className="mx-auto mt-6 text-ink"><LetterMotion text={project.description} /></p>
 
             {visuals.length > 0 && (
               <CaseViewToggle slug={project.id} active="case" />
@@ -181,10 +182,10 @@ export default async function CaseStudyPage({
               {project.role && (
                 <span>
                   <span className="text-ink-faint">Contribution:</span>{" "}
-                  {project.role}
+                  <LetterMotion text={project.role} />
                 </span>
               )}
-              {project.category && <span>{project.category}</span>}
+              {project.category && <span><LetterMotion text={project.category} /></span>}
             </div>
 
             <div className="mt-12 space-y-12 px-4 md:px-0">
@@ -205,7 +206,7 @@ export default async function CaseStudyPage({
                   className="scroll-mt-24"
                 >
                   <SectionRow>{section.label}</SectionRow>
-                  <p className="mt-3 text-ink-soft">{section.body}</p>
+                  <p className="mt-3 text-ink-soft"><LetterMotion text={section.body || ""} /></p>
                 </section>
               ))}
             </div>
@@ -227,7 +228,7 @@ export default async function CaseStudyPage({
                       </div>
                       {item.caption && (
                         <figcaption className="mt-2.5 text-center text-meta text-ink-faint">
-                          {item.caption}
+                          <LetterMotion text={item.caption} />
                         </figcaption>
                       )}
                     </figure>
@@ -243,7 +244,7 @@ export default async function CaseStudyPage({
               >
                 <SectionRow>Built with</SectionRow>
                 <p className="mt-3 text-ink-soft">
-                  {project.technologies.join(" · ")}
+                  <LetterMotion text={project.technologies.join(" · ")} />
                 </p>
               </section>
             )}
@@ -266,7 +267,7 @@ function SectionRow({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex w-full items-center gap-3">
       <h2 className="shrink-0 text-[0.9375rem] font-medium leading-[1.5333] text-ink">
-        {children}
+        {typeof children === "string" ? <LetterMotion text={children} /> : children}
       </h2>
       <span className="rule" aria-hidden="true" />
     </div>
@@ -294,9 +295,9 @@ function ProjectPager({
         >
           <ArrowLeft size={16} strokeWidth={1.6} className="text-ink" />
           <span>
-            <span className="block text-meta text-ink-faint">Previous</span>
+            <span className="block text-meta text-ink-faint"><LetterMotion text="Previous" /></span>
             <span className="mt-1 block text-ink-muted transition-colors group-hover:text-ink">
-              {previous.title}
+              <LetterMotion text={previous.title} />
             </span>
           </span>
         </Link>
@@ -312,9 +313,9 @@ function ProjectPager({
             className="self-end text-ink"
           />
           <span className="text-right">
-            <span className="block text-meta text-ink-faint">Next</span>
+            <span className="block text-meta text-ink-faint"><LetterMotion text="Next" /></span>
             <span className="mt-1 block text-ink-muted transition-colors group-hover:text-ink">
-              {next.title}
+              <LetterMotion text={next.title} />
             </span>
           </span>
         </Link>

@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { ctaHref, getSiteContentAsync } from "@/lib/siteContent";
 import { workYearRange } from "@/data/projects";
 import { getProjects, withUploadedImages } from "@/lib/projects";
-import { hasVisuals } from "@/lib/project-visuals";
+import { LetterMotion } from "@/components/letter-motion";
 
 export const metadata: Metadata = {
   title: "Work — David Ishaku",
@@ -25,10 +25,6 @@ export default async function WorkIndexPage() {
 
   const projects = withUploadedImages(storedProjects, content.images.projects);
 
-  const visuals = projects
-    .filter((project) => hasVisuals(project))
-    .map((project) => project.id);
-
   return (
     <>
       <div className="shell-wide pt-12">
@@ -42,14 +38,14 @@ export default async function WorkIndexPage() {
         <main className="mx-auto w-full max-w-[1100px] pb-4">
           <header className="px-4 text-center">
             <h1 className="display-serif text-[1.5rem] leading-[1.5]">
-              {content.copy.labels.work}
+              <LetterMotion text={content.copy.labels.work} />
             </h1>
             <p className="mt-3 text-meta text-ink-faint">
               {workYearRange(projects)}
             </p>
           </header>
 
-          <WorkGallery projects={projects} visuals={visuals} />
+          <WorkGallery projects={projects} />
         </main>
       </div>
 

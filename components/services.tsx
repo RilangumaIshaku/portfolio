@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/section-label";
+import { LetterMotion } from "@/components/letter-motion";
 
 export interface Capability {
   title: string;
@@ -32,9 +33,9 @@ export function Capabilities({
             className="grid gap-1.5 border-b border-rule py-4 md:grid-cols-[minmax(0,13rem)_1fr] md:gap-10"
           >
             <dt className="text-[0.9375rem] leading-[1.45] text-ink">
-              {item.title}
+              <LetterMotion text={item.title} />
             </dt>
-            <dd className="text-ink-muted">{item.description}</dd>
+            <dd className="text-ink-muted"><LetterMotion text={item.description} /></dd>
           </div>
         ))}
       </dl>

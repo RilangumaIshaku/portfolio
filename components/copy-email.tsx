@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LetterMotion } from "@/components/letter-motion";
 
 /**
  * The email address in the introduction. Clicking copies it — the same
@@ -37,7 +38,7 @@ export function CopyEmail({ email }: { email: string }) {
         aria-label={`Copy email address, ${email}`}
         className="link cursor-pointer"
       >
-        <span aria-live="polite">{email}</span>
+        <span aria-live="polite"><LetterMotion text={email} /></span>
       </button>
       <span className="copy-email__tip" aria-hidden="true">
         {copied ? "Copied to clipboard" : "Click to copy email"}

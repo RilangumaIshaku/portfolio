@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/projects";
 import { TiltFrame } from "@/components/tilt-media";
+import { LetterMotion } from "@/components/letter-motion";
 
 /**
  * A single project presentation: the image at its own aspect ratio on a flat
@@ -59,34 +60,34 @@ export function ProjectEntry({
     <article className="group" data-reveal>
       {project.image ? <TiltFrame>{stage}</TiltFrame> : stage}
 
-      {highlight && visuals && (
+      {highlight && (
         <div className="mt-4 flex justify-center">
-          <Link href={visualsHref} className="pill pill--quiet">
-            See gallery
+          <Link href="/work" className="pill pill--quiet">
+            <LetterMotion text="See gallery" />
           </Link>
         </div>
       )}
 
       <div className={cn("mt-4", compact && "mt-4")}>
         <p className="text-[0.75rem] uppercase leading-[1rem] tracking-[0.04em] text-ink-faint">
-          {project.title}
+          <LetterMotion text={project.title} />
           {project.year ? `. ${project.year}` : "."}
         </p>
 
         <Heading className="mt-2 text-ink">
           <Link href={href} className="transition-colors hover:text-ink-muted">
-            {project.tagline ?? project.description}
+            <LetterMotion text={project.tagline ?? project.description} />
           </Link>
         </Heading>
 
-        {!compact && <p className="mt-2 text-ink-muted">{project.description}</p>}
+        {!compact && <p className="mt-2 text-ink-muted"><LetterMotion text={project.description} /></p>}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
             href={href}
             className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
           >
-            Case study
+            <LetterMotion text="Case study" />
             <ArrowUpRight size={15} strokeWidth={1.5} />
           </Link>
 
@@ -95,7 +96,7 @@ export function ProjectEntry({
               href={visualsHref}
               className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
             >
-              Visuals
+              <LetterMotion text="Visuals" />
               <ArrowUpRight size={15} strokeWidth={1.5} />
             </Link>
           )}
@@ -109,7 +110,7 @@ export function ProjectEntry({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
             >
-              Visit
+              <LetterMotion text="Visit" />
               <ArrowUpRight size={15} strokeWidth={1.5} />
             </a>
           )}
@@ -121,7 +122,7 @@ export function ProjectEntry({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-60"
             >
-              Source
+              <LetterMotion text="Source" />
               <ArrowUpRight size={15} strokeWidth={1.5} />
             </a>
           )}
@@ -138,7 +139,7 @@ export function StatusChip({ status }: { status: string }) {
         aria-hidden="true"
         className="h-1 w-1 rounded-full bg-current opacity-70"
       />
-      {status}
+        <LetterMotion text={status} />
     </span>
   );
 }
@@ -152,7 +153,7 @@ function ProjectPlaceholder({ project }: { project: Project }) {
   return (
     <div className="flex h-full w-full items-center justify-center p-5 sm:p-6">
       <p className="max-w-[30ch] text-center text-[0.8125rem] leading-[1.5] text-ink-faint">
-        {project.category} — preview coming soon
+        <LetterMotion text={project.category + " — preview coming soon"} />
       </p>
     </div>
   );

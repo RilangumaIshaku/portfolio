@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionLabel } from "@/components/section-label";
+import { LetterMotion } from "@/components/letter-motion";
 
 export interface FaqItem {
   question: string;
@@ -47,7 +48,7 @@ export function FAQ({
                   className="group flex w-full items-start justify-between gap-6 py-4 text-left"
                 >
                   <span className="text-[0.9375rem] leading-[1.5333] text-ink transition-colors group-hover:text-ink-muted">
-                    {item.question}
+                    <LetterMotion text={item.question} />
                   </span>
                   <span
                     aria-hidden="true"
@@ -70,7 +71,7 @@ export function FAQ({
               >
                 <div>
                   <p className="max-w-[58ch] pb-5 pr-8 text-ink-muted">
-                    {item.answer}
+                    <LetterMotion text={item.answer} />
                   </p>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LetterMotion } from "@/components/letter-motion";
 
 /**
  * Appears once the reader is a screen or so into a case study, then returns
@@ -32,7 +33,7 @@ export function BackToTop() {
         })
       }
     >
-      Back to top
+      <LetterMotion text="Back to top" />
     </button>
   );
 }

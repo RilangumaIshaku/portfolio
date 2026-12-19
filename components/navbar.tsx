@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Avatar } from "@/components/avatar";
+import { LetterMotion } from "@/components/letter-motion";
 
 interface HeaderSite {
   name: string;
@@ -16,18 +17,22 @@ export function SiteHeader({
   profileImage,
   ctaHref = "#contact",
   variant = "home",
+  backHref = "/",
+  backLabel = "Back to the homepage",
 }: {
   site: HeaderSite;
   profileImage?: string;
   ctaHref?: string;
   variant?: "home" | "detail";
+  backHref?: string;
+  backLabel?: string;
 }) {
   if (variant === "detail") {
     return (
       <header className="grid grid-cols-[1fr_auto_1fr] items-center">
         <Link
-          href="/"
-          aria-label="Back to the homepage"
+          href={backHref}
+          aria-label={backLabel}
           className="inline-flex h-10 w-10 items-center justify-center justify-self-start rounded-full bg-panel text-ink-muted transition-colors hover:bg-panel-soft hover:text-ink"
         >
           <ArrowLeft size={20} strokeWidth={1.5} />
@@ -65,9 +70,9 @@ export function SiteHeader({
 function WorkWithMeLabel() {
   return (
     <span className="pill__labels">
-      <span className="pill__label">Work with me</span>
+      <span className="pill__label"><LetterMotion text="Work with me" /></span>
       <span className="pill__label pill__label--alt" aria-hidden="true">
-        Get in touch
+        <LetterMotion text="Get in touch" />
       </span>
     </span>
   );

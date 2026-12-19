@@ -118,13 +118,13 @@ export function SmoothScroll() {
         document.addEventListener("click", onClick);
 
         const ctx = gsap.context(() => {
-          // Hero: a soft parallax exit as the opening statement leaves.
+          // Keep any opted-in hero motion subtle as the introduction leaves.
           const hero = document.querySelector<HTMLElement>("[data-hero]");
           const heroInner = hero?.querySelector<HTMLElement>("[data-hero-inner]");
           if (hero && heroInner) {
             gsap.to(heroInner, {
-              y: () => -hero.offsetHeight * 0.16,
-              opacity: 0.2,
+              y: () => -Math.min(12, hero.offsetHeight * 0.03),
+              opacity: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: hero,
@@ -136,18 +136,17 @@ export function SmoothScroll() {
             });
           }
 
-          // Sections and blocks rise in with a soft blur when they enter.
+          // Sections and blocks ease into place as they enter.
           gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
             gsap.fromTo(
               el,
-              { autoAlpha: 0, y: 32, filter: "blur(6px)" },
+              { autoAlpha: 0, y: 12 },
               {
                 autoAlpha: 1,
                 y: 0,
-                filter: "blur(0px)",
-                duration: 1.15,
+                duration: 0.65,
                 ease: "power3.out",
-                clearProps: "filter,transform,opacity,visibility",
+                clearProps: "transform,opacity,visibility",
                 scrollTrigger: {
                   trigger: el,
                   start: "top 88%",
@@ -170,9 +169,9 @@ export function SmoothScroll() {
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 1,
+                duration: 0.65,
                 ease: "power3.out",
-                stagger: 0.09,
+                stagger: 0.05,
                 clearProps: "transform,opacity,visibility",
                 scrollTrigger: {
                   trigger: group,
@@ -183,23 +182,6 @@ export function SmoothScroll() {
             );
           });
 
-          // Imagery drifts a few pixels inside the scroll, like a slow camera.
-          gsap.utils.toArray<HTMLElement>(".stage").forEach((stage) => {
-            gsap.fromTo(
-              stage,
-              { yPercent: 3 },
-              {
-                yPercent: -3,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: stage,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 0.5,
-                },
-              }
-            );
-          });
         });
 
         const refresh = () => {

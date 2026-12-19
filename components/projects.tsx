@@ -3,11 +3,9 @@ import { SectionLabel } from "@/components/section-label";
 import { ProjectEntry } from "@/components/project-entry";
 import type { Project } from "@/data/projects";
 import { hasVisuals } from "@/lib/project-visuals";
+import { LetterMotion } from "@/components/letter-motion";
 
-/**
- * Work is presented twice, exactly as in the reference: one highlighted project
- * at full width, then the rest as a quiet vertical sequence.
- */
+/** Keep the featured highlight, followed by up to six project previews. */
 export function Work({
   projects,
   labels,
@@ -36,12 +34,12 @@ export function Work({
       </section>
 
       {rest.length > 0 && (
-        <section id="projects" className="mt-14 scroll-mt-16">
+        <section id="projects" className="project-section mt-14 scroll-mt-16">
           <div data-reveal>
             <SectionLabel>{labels.projects}</SectionLabel>
           </div>
-          <div className="mt-6 space-y-10">
-            {rest.map((project) => (
+          <div className="project-grid mt-6">
+            {rest.slice(0, 6).map((project) => (
               <ProjectEntry
                 key={project.id}
                 project={project}
@@ -53,11 +51,8 @@ export function Work({
       )}
 
       <div className="mt-8">
-        <Link
-          href="/work"
-          className="text-meta text-ink-faint transition-colors hover:text-ink"
-        >
-          All work →
+        <Link href="/work" className="pill pill--quiet">
+          <LetterMotion text="See more / Gallery →" />
         </Link>
       </div>
     </>

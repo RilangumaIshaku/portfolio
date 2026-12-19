@@ -6,7 +6,6 @@ import { About } from "@/components/about";
 import { FAQ } from "@/components/faq";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { ctaHref, getSiteContentAsync } from "@/lib/siteContent";
 import { readData } from "@/lib/data-store";
 import { getProjects, withUploadedImages } from "@/lib/projects";
@@ -29,8 +28,7 @@ export default async function Home() {
 
   return (
     <>
-      <ScrollProgress />
-      <div className="shell-wide pt-6">
+      <div className="shell pt-12">
         <div className="enter">
           <SiteHeader
             site={content.site}
@@ -38,12 +36,11 @@ export default async function Home() {
             ctaHref={ctaHref(content.links.ctaTarget)}
           />
         </div>
-      </div>
+        <main>
+          <div className="enter enter-delay-1">
+            <Introduction content={content} />
+          </div>
 
-      <main>
-        <Introduction content={content} />
-
-        <div className="shell">
           <div className="enter enter-delay-2">
             <Work projects={projects} labels={content.copy.labels} />
           </div>
@@ -70,8 +67,8 @@ export default async function Home() {
             label={content.copy.labels.contact}
             availability={availability}
           />
-        </div>
-      </main>
+        </main>
+      </div>
 
       <Footer site={content.site} />
     </>

@@ -1,3 +1,5 @@
+import { LetterMotion } from "@/components/letter-motion";
+
 interface FooterSite {
   name: string;
   email: string;
@@ -24,7 +26,7 @@ export function Footer({ site }: { site: FooterSite }) {
       <div className="shell pb-10">
         <div className="flex flex-col gap-3 border-t border-rule pt-5 text-meta text-ink-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}
+            <LetterMotion text={"© " + new Date().getFullYear() + " " + site.name} />
           </p>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1.5">
@@ -39,7 +41,7 @@ export function Footer({ site }: { site: FooterSite }) {
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                 >
-                  {link.label}
+                  <LetterMotion text={link.label} />
                 </a>
               );
             })}

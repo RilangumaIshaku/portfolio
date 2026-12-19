@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { LetterMotion } from "@/components/letter-motion";
 
 /**
  * The reference's two reading modes, as real routes so each is linkable and
@@ -33,7 +34,7 @@ export function CaseViewToggle({
                 : "border-transparent text-ink-muted hover:text-ink"
             )}
           >
-            {item.label}
+            <LetterMotion text={item.label} />
           </Link>
         );
       })}

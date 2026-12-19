@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { LetterMotion } from "@/components/letter-motion";
 
 /**
  * Section label with the hairline that runs to the edge of the measure.
@@ -22,7 +23,7 @@ export function SectionLabel({
         id={id}
         className="shrink-0 text-[0.9375rem] font-normal leading-[1.5333] text-ink"
       >
-        {children}
+        {typeof children === "string" ? <LetterMotion text={children} /> : children}
       </Tag>
       <span className="rule" aria-hidden="true" />
     </div>

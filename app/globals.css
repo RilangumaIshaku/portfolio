@@ -359,6 +359,295 @@ body {
   object-fit: cover;
 }
 
+/* The homepage keeps six project previews in two columns on wider screens. */
+.project-section {
+  width: min(1000px, calc(100vw - 2rem));
+  margin-left: calc((100% - min(1000px, 100vw - 2rem)) / 2);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+
+.project-grid > article {
+  min-width: 0;
+}
+
+.project-grid .stage,
+.gallery-grid .stage {
+  aspect-ratio: 16 / 10;
+}
+
+.project-grid .stage img,
+.gallery-grid .stage img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 1023px) {
+  .project-section {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid .stage,
+  .gallery-grid .stage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-grid .stage-natural,
+  .gallery-grid .stage-natural {
+    aspect-ratio: auto;
+  }
+
+  .project-grid .stage-natural img,
+  .gallery-grid .stage-natural img {
+    height: auto;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+
+/* Headings gain weight as they enter the viewport. */
+.letter-motion {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: var(--letter-weight, 400);
+}
+
+.letter-motion .sr-only { user-select: none; }
+
+p .letter-motion,
+dd .letter-motion {
+  --letter-max-weight: 550;
+}
+
+.letter-motion__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter-motion__letter {
+  display: inline-block;
+  transition: transform 180ms ease, text-shadow 180ms ease;
+}
+
+.gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.gallery-categories { position: relative; }
+.gallery-categories summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-meta);
+}
+.gallery-categories summary::-webkit-details-marker { display: none; }
+.gallery-categories__menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: max-content;
+  padding: 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+.gallery-categories__menu button {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+  font-size: var(--text-meta);
+  border-radius: 0.25rem;
+}
+.gallery-categories__menu button:hover,
+.gallery-categories__menu button[aria-pressed="true"] { background: var(--panel); }
+
+.gallery-filter {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.25rem;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.gallery-filter--active,
+.gallery-filter:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.work-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.work-gallery-item { min-width: 0; }
+
+.work-gallery-image {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.work-gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+
+.work-gallery-image:hover img { transform: scale(1.025); }
+
+.work-gallery-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--ink-muted);
+}
+
+.gallery-project-nav {
+  margin: 2rem 1rem 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.gallery-project-nav__header,
+.gallery-project-nav__all {
+  display: flex;
+  align-items: center;
+}
+
+.gallery-project-nav__header {
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-meta);
+}
+
+.gallery-project-nav__all {
+  gap: 0.3rem;
+  color: var(--ink-muted);
+}
+
+.gallery-project-nav__all:hover { color: var(--ink); }
+
+.gallery-project-nav__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.gallery-project-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  font-size: var(--text-meta);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.gallery-project-nav__link:hover,
+.gallery-project-nav__link[aria-current="page"] {
+  background: var(--panel);
+  border-color: var(--ink-faint);
+}
+
+.gallery-project-nav__link img {
+  width: 2rem;
+  height: 1.7rem;
+  flex: none;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.2rem;
+}
+
+.gallery-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  background: var(--panel);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .gallery-project-nav { margin-inline: 0; }
+}
+
+@media (max-width: 380px) {
+  .gallery-project-nav__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-project-nav__link img { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .work-gallery-grid[data-density="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .work-gallery-grid[data-density="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-gallery-image img { transition: none; transform: none !important; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .letter-motion {
+      animation: letter-weight linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes letter-weight {
+  from { font-weight: 400; }
+  to { font-weight: var(--letter-max-weight, 650); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .letter-motion__letter:hover {
+    transform: translateY(-0.16em) scale(1.1);
+    font-variation-settings: "wght" 750;
+    text-shadow: 0.02em 0 currentColor;
+  }
+
+  .letter-motion__letter:hover + .letter-motion__letter,
+  .letter-motion__letter:has(+ .letter-motion__letter:hover) {
+    transform: translateY(-0.06em) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-motion { font-weight: inherit; }
+  .letter-motion__letter { transition: none; }
+}
+
 /* ================================
    Header pill — label rolls up on hover
    "Work with me" slides out, "Book a call" slides in, in a 20px clip.

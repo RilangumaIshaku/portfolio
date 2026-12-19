@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/section-label";
+import { LetterMotion } from "@/components/letter-motion";
 
 export function About({
   paragraphs,
@@ -18,7 +19,7 @@ export function About({
       <div className="mt-6 space-y-6 text-ink-muted" data-reveal-group>
         {paragraphs.map((paragraph, index) => (
           <p key={index} data-reveal-item>
-            {paragraph}
+            <LetterMotion text={paragraph} />
           </p>
         ))}
       </div>

@@ -1,143 +1,99 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { LayoutGrid, Columns2, GalleryHorizontal } from "lucide-react";
-import { ProjectEntry } from "@/components/project-entry";
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronDown, Columns2, LayoutGrid, Square } from "lucide-react";
+import { LetterMotion } from "@/components/letter-motion";
+import { getProjectVisuals } from "@/lib/project-visuals";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/projects";
 
-type Density = 1 | 2 | 3;
+type Density = 1 | 2 | 4;
 type Sort = "latest" | "random";
 
-/**
- * The gallery controls from the reference, over real data: filter by category,
- * order by date or shuffle, and change how many columns the grid runs at.
- */
-export function WorkGallery({
-  projects,
-  visuals,
-}: {
-  projects: Project[];
-  /** Project ids that have imagery, so the visuals link only appears when real. */
-  visuals: string[];
-}) {
+/** Browse the actual project images, with a case-study link for each project. */
+export function WorkGallery({ projects }: { projects: Project[] }) {
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState<Sort>("latest");
-  const [density, setDensity] = useState<Density>(2);
+  const [density, setDensity] = useState<Density>(4);
   const [seed, setSeed] = useState(0);
+  const categoryMenu = useRef<HTMLDetailsElement>(null);
 
   const categories = useMemo(
-    () => ["All", ...Array.from(new Set(projects.map((p) => p.category)))],
+    () => ["All", ...Array.from(new Set(projects.map((project) => project.category)))],
     [projects]
   );
 
   const visible = useMemo(() => {
-    const filtered =
-      category === "All"
-        ? [...projects]
-        : projects.filter((project) => project.category === category);
-
+    const filtered = category === "All"
+      ? [...projects]
+      : projects.filter((project) => project.category === category);
     if (sort === "latest") {
-      return filtered.sort(
-        (a, b) => Number(b.year ?? 0) - Number(a.year ?? 0)
-      );
+      return filtered.sort((a, b) => Number(b.year ?? 0) - Number(a.year ?? 0));
     }
-
-    // Deterministic shuffle: same seed → same order, so React can re-render
-    // without the grid reshuffling on unrelated state changes.
     return filtered
       .map((project, index) => ({ project, key: Math.sin(seed + index * 97.13) }))
       .sort((a, b) => a.key - b.key)
       .map((entry) => entry.project);
   }, [projects, category, sort, seed]);
 
-  const columns = {
-    1: "sm:grid-cols-1",
-    2: "sm:grid-cols-2",
-    3: "sm:grid-cols-3",
-  }[density];
-
   return (
     <div className="mt-10 px-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div
-          className="flex flex-wrap items-center gap-x-4 gap-y-2"
-          role="group"
-          aria-label="Filter by category"
+      <div className="gallery-controls">
+        <details
+          ref={categoryMenu}
+          className="gallery-categories"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
         >
-          {categories.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setCategory(item)}
-              aria-pressed={category === item}
-              className={cn(
-                "border-b pb-1 text-meta transition-colors",
-                category === item
-                  ? "border-ink text-ink"
-                  : "border-transparent text-ink-muted hover:text-ink"
-              )}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+          <summary aria-label={"Filter by category: " + category}>
+            <LetterMotion text={category} /> <ChevronDown size={15} aria-hidden="true" />
+          </summary>
+          <div className="gallery-categories__menu">
+            {categories.map((item) => (
+              <button key={item} type="button" aria-pressed={category === item}
+                onClick={() => {
+                  setCategory(item);
+                  if (categoryMenu.current) {
+                    categoryMenu.current.open = false;
+                    categoryMenu.current.querySelector("summary")?.focus();
+                  }
+                }}>
+                <LetterMotion text={item} />
+              </button>
+            ))}
+          </div>
+        </details>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-3" role="group" aria-label="Order">
-            <button
-              type="button"
-              onClick={() => setSort("latest")}
-              aria-pressed={sort === "latest"}
-              className={cn(
-                "border-b pb-1 text-meta transition-colors",
-                sort === "latest"
-                  ? "border-ink text-ink"
-                  : "border-transparent text-ink-muted hover:text-ink"
-              )}
-            >
-              Latest
+            <button type="button" onClick={() => setSort("latest")} aria-pressed={sort === "latest"}
+              className={cn("gallery-filter", sort === "latest" && "gallery-filter--active")}>
+              <LetterMotion text="Latest" />
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setSort("random");
-                setSeed((value) => value + 1);
-              }}
+            <button type="button" onClick={() => { setSort("random"); setSeed((value) => value + 1); }}
               aria-pressed={sort === "random"}
-              className={cn(
-                "border-b pb-1 text-meta transition-colors",
-                sort === "random"
-                  ? "border-ink text-ink"
-                  : "border-transparent text-ink-muted hover:text-ink"
-              )}
-            >
-              Random
+              className={cn("gallery-filter", sort === "random" && "gallery-filter--active")}>
+              <LetterMotion text="Random" />
             </button>
           </div>
-
-          <div className="flex items-center gap-1" role="group" aria-label="Grid density">
-            {(
-              [
-                { value: 1 as Density, Icon: GalleryHorizontal, label: "One column" },
-                { value: 2 as Density, Icon: Columns2, label: "Two columns" },
-                { value: 3 as Density, Icon: LayoutGrid, label: "Three columns" },
-              ] as const
-            ).map(({ value, Icon, label }) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setDensity(value)}
-                aria-pressed={density === value}
-                aria-label={label}
-                title={label}
-                className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-md transition-colors",
-                  density === value
-                    ? "bg-panel text-ink"
-                    : "text-ink-faint hover:text-ink"
-                )}
-              >
+          <div className="hidden items-center gap-1 lg:flex" role="group" aria-label="Grid density">
+            {([
+              { value: 4, Icon: LayoutGrid, label: "Grid view" },
+              { value: 2, Icon: Columns2, label: "Two-column view" },
+              { value: 1, Icon: Square, label: "Single-column view" },
+            ] as const).map(({ value, Icon, label }) => (
+              <button key={value} type="button" onClick={() => setDensity(value)}
+                aria-label={label} title={label} aria-pressed={density === value}
+                className={cn("flex h-8 w-8 items-center justify-center rounded-md",
+                  density === value ? "bg-panel text-ink" : "text-ink-faint hover:text-ink")}>
                 <Icon size={16} strokeWidth={1.6} />
               </button>
             ))}
@@ -145,23 +101,38 @@ export function WorkGallery({
         </div>
       </div>
 
-      <div className={cn("mt-8 grid gap-x-6 gap-y-10", columns)}>
-        {visible.map((project) => (
-          <ProjectEntry
-            key={project.id}
-            project={project}
-            compact
-            visuals={visuals.includes(project.id)}
-            headingLevel="h2"
-          />
-        ))}
+      <div className="work-gallery-grid" data-density={density}>
+        {visible.flatMap((project) => {
+          const images = getProjectVisuals(project);
+          const items = images.length ? images : [null];
+          return items.map((item, index) => (
+            <figure key={project.id + "-" + index} className="work-gallery-item">
+              <Link
+                href={"/work/" + project.id + (item ? "/visuals" + (index ? "#visual-" + index : "") : "")}
+                aria-label={"View " + project.title + (item ? " visual " + (index + 1) : " case study")}
+                className="work-gallery-image"
+              >
+                {item ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.src} alt={item.caption || project.title + " — " + project.category}
+                    loading="lazy" decoding="async" />
+                ) : (
+                  <span className="work-gallery-empty"><LetterMotion text={project.title} /></span>
+                )}
+              </Link>
+              <figcaption className="mt-3">
+                <Link href={"/work/" + project.id} className="text-ink hover:text-ink-muted">
+                  <LetterMotion text={project.title} />
+                </Link>
+                <p className="text-meta text-ink-faint">
+                  <LetterMotion text={item?.caption || project.category} />
+                </p>
+              </figcaption>
+            </figure>
+          ));
+        })}
       </div>
-
-      {visible.length === 0 && (
-        <p className="mt-10 text-meta text-ink-muted">
-          Nothing in this category yet.
-        </p>
-      )}
+      {visible.length === 0 && <p className="mt-10 text-meta text-ink-muted">Nothing in this category yet.</p>}
     </div>
   );
 }
