@@ -19,6 +19,8 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import path from "path";
+import type { Project } from "@/data/projects";
+import { mergeProjectDefaults } from "@/lib/project-sync";
 
 // ── In-memory cache (reflects writes immediately within a warm instance) ──
 const memStore: Record<string, unknown> = {};
@@ -281,6 +283,41 @@ export async function readData<T>(section: string, fallback: T): Promise<T> {
   const filePath = resolveFilePath(section);
   if (filePath) return readFsJson<T>(filePath, fallback);
   return fallback;
+}
+
+/**
+ * Sync the curated project list once per storage instance. Keep the original
+ * value as a backup and compare its hash before writing so an admin save made
+ * during the sync cannot be overwritten.
+ */
+export async function syncStoredProjects(defaults: Project[]): Promise<void> {
+  if (!USE_KV) return;
+  const redis = await getRedis();
+  if (!redis) return;
+
+  const key = `${KEY_PREFIX}projects`;
+  const marker = `${KEY_PREFIX}projects:gallery-sync-v1`;
+  const backup = `${KEY_PREFIX}projects:before-gallery-sync-v1`;
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const snapshot = await redis.eval(
+        "if redis.call('EXISTS',KEYS[2]) == 1 then return {} end local v=redis.call('GET',KEYS[1]); if not v then return {} end return {redis.sha1hex(v),v}",
+        [key, marker], []
+      ) as [string, unknown] | [];
+      if (!snapshot.length) return;
+      const [hash, raw] = snapshot;
+      const saved = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (!Array.isArray(saved) || !saved.length || !saved.every((item) => item && typeof item.id === "string")) return;
+      const merged = mergeProjectDefaults(saved as Project[], defaults);
+      const result = await redis.eval(
+        "if redis.call('EXISTS',KEYS[2]) == 1 then return 1 end local v=redis.call('GET',KEYS[1]); if not v or redis.sha1hex(v) ~= ARGV[1] then return 0 end redis.call('SET',KEYS[3],v,'NX'); redis.call('SET',KEYS[1],ARGV[2]); redis.call('SET',KEYS[2],'1'); return 1",
+        [key, marker, backup], [hash, JSON.stringify(merged)]
+      );
+      if (result === 1) return;
+    }
+  } catch (error) {
+    console.error("[DataStore] Project sync failed:", error);
+  }
 }
 
 /**

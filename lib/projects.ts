@@ -1,5 +1,5 @@
 import { projects as bundledProjects, type Project } from "@/data/projects";
-import { readData } from "@/lib/data-store";
+import { readData, syncStoredProjects } from "@/lib/data-store";
 
 /**
  * Projects as the admin writes them.
@@ -14,6 +14,7 @@ export async function getProjects(): Promise<Project[]> {
   let stored: Project[] | null = null;
 
   try {
+    await syncStoredProjects(bundledProjects);
     stored = await readData<Project[]>("projects", bundledProjects);
   } catch {
     stored = null;

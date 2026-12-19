@@ -6,6 +6,7 @@ import { uploadImage } from "@/lib/image-upload";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { mergeWithDefaults, defaults } from "@/lib/siteContent";
 import type { SiteCopy } from "@/lib/content-defaults";
+import { getProjects } from "@/lib/projects";
 import { invalidateContentCache } from "@/lib/content-cache";
 
 // Brute-force protection: 10 login attempts per IP per 15 minutes.
@@ -255,7 +256,9 @@ export async function POST(request: NextRequest) {
       if (!section || !SECTION_KEYS.includes(section)) {
         return NextResponse.json({ error: "Invalid section" }, { status: 400 });
       }
-      const data = await readData<unknown[]>(section, []);
+      const data = section === "projects"
+        ? await getProjects()
+        : await readData<unknown[]>(section, []);
       return NextResponse.json({ success: true, data });
     }
 
